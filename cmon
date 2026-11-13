@@ -1,3 +1,24 @@
-loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Kurd-Hub-29484"))()
-wait("0.2")
-loadstring(game:HttpGet("https://raw.githubusercontent.com/tienkhanh1/spicy/main/Chilli.lua"))()
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local TARGET = Vector3.new(0.33, 70.88, 224.94)
+local TWEEN_TIME = 3 -- seconds
+
+local function tweenToTarget(character)
+	local hrp = character:WaitForChild("HumanoidRootPart", 10)
+	if not hrp then return end
+
+	local tween = TweenService:Create(
+		hrp,
+		TweenInfo.new(TWEEN_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut),
+		{ CFrame = CFrame.new(TARGET) }
+	)
+	tween:Play()
+end
+
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function(character)
+		task.wait(1) -- let the character finish loading
+		tweenToTarget(character)
+	end)
+end)
